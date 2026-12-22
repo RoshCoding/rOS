@@ -1,9 +1,9 @@
 # rOS
-<sub><sup>This project was built without the use of AI-written code. Every line was hand typed.</sub></sup>
+An x86 operating system written from scratch: custom BIOS bootloader, 32-bit protected-mode kernel, NASM and C.
 
 
 ## Project Overview:
-The project is designed for x86 systems with backwards compatibility intended. 
+**Status**: Milestone 2 of N - bootloader reaches protected mode, not a working OS yet.
 
 ### Bootloader:
 A functioning 2 stage custom bootloader that loads the kernel. The bootloader is written entirely in assembly and contains the following parts:
@@ -32,3 +32,6 @@ This project is currently in progress. The bootloader is approaching completion,
 This project depends on NASM and QEMU. It is currently not yet ready for real devices.
 
 To build, open the directory and run `make`, using the Makefile.
+
+<sub><sup>This project was built without the use of AI-written code. Every line was hand typed.</sub></sup>
+

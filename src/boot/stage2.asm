@@ -146,7 +146,7 @@ E820_setup:
     ; pop ebx
 
     ; Print routine for memory during reading
-    ; mov si, di
+     mov si, di
     ; push ebx
     ; call dump_bytes
     ; pop ebx
