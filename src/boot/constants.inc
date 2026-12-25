@@ -1,3 +1,6 @@
+%ifndef CONSTANTS_INC
+%define CONSTANTS_INC
+
 STAGE2_SECTORS			EQU 16
 E820_MAP_ADDR			EQU 0x1000
 E820_HEADER_ADDR		EQU 0x0FF0
@@ -13,4 +16,4 @@ struc e820_header
     .flags		resd 1		; Offset = +12
 endstruc
 
-
+%endif

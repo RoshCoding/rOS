@@ -1,3 +1,6 @@
+%ifndef PRINT_NIBBLE_INC
+%define PRINT_NIBBLE_INC
+
 print_nibble:
     cmp al, 10
     jb .digit
@@ -13,3 +16,5 @@ print_nibble:
     int 0x10
 
     ret
+
+%endif 

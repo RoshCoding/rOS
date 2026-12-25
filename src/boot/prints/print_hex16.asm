@@ -1,3 +1,6 @@
+%ifndef PRINT_HEX_INC
+%define PRINT_HEX_INC
+
 ; Prints the two bytes in AX in hexadecimal for readability and testing
 print_hex16:
     pusha			; Save all registers
@@ -43,4 +46,4 @@ lower_four:
 
 %include "src/boot/prints/print_nibble.asm"
 
-
+%endif 

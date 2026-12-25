@@ -1,3 +1,6 @@
+%ifndef CHECK_A20_INC
+%define CHECK_A20_INC
+
 ; This file is to set up a program that can check the functionality of A20
 ; We return AX = 1 if enabled, and AX = 0 if disabled
 check_a20:
@@ -51,4 +54,4 @@ check_a20:
     .BufferBelowMB:	db 0
     .BufferAboveMB:	db 0
 
-
+%endif 

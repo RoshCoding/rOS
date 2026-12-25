@@ -1,3 +1,8 @@
+%ifndef DUMP_BYTES_INC
+%define DUMP_BYTES_INC
+
+%include "src/boot/prints/print_nibble.asm"
+
 dump_bytes:
     pusha			; Save all registers
 
@@ -29,3 +34,5 @@ dump_bytes:
 .done:
     popa
     ret
+
+%endif
