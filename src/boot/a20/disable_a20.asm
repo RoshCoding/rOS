@@ -1,3 +1,5 @@
+; bits 16
+
 %ifndef DISABLE_A20_INC
 %define DISABLE_A20_INC
 

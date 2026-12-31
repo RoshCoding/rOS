@@ -1,3 +1,5 @@
+; bits 16
+
 %ifndef PRINT_HEX_INC
 %define PRINT_HEX_INC
 

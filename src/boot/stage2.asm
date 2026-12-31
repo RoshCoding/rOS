@@ -29,7 +29,7 @@ main:
     mov cx, e820_header_size
     call dump_bytes
     pop eax
-    jmp .halt
+    jmp halt
 
 .error:
    pusha
@@ -37,8 +37,8 @@ main:
    call print_str
    popa
 
-.halt:
-    jmp .halt
+;.halt:
+;    jmp .halt
 
 A20_setup:
     ; call disable_a20		; We want to try disabling A20 to see if our enabling method works
@@ -76,15 +76,15 @@ A20_setup:
 .a20_failure_done:
     mov si, a20_fail_done
     call print_str
-    jmp .halt
+    jmp halt
 
 .a20_success:
     mov si, a20_yes
     call print_str
     ret
 
-.halt:
-    jmp .halt
+;.halt:
+;    jmp .halt
 
 ; int 0x15
 enable_a20_1:
@@ -237,6 +237,12 @@ E820_dump:
     .done:
 	ret
 
+halt:
+    cli
+    
+    .loop:
+	hlt
+	jmp .loop
 
 %include "src/boot/prints/print.asm"
 %include "src/boot/prints/print_hex16.asm"
@@ -259,10 +265,12 @@ e820_success:		db "E820 memory mapping successful", 0x0D, 0x0A, 0
 e820_count_print:	db "Section Count: ", 0
 e820_fullcount:		dw 0
 
+; ========================= 32 bit code from here =============================
 
+; Includes for 32 bit helpers
 
 ; We change to 32 bit here
-; bits 32
+bits 32
 
 ; We still want to end on a multiple of 512
 times (512*STAGE2_SECTORS)-($-$$) db 0

@@ -1,3 +1,5 @@
+; bits 16
+
 %ifndef PRINT_NIBBLE_INC
 %define PRINT_NIBBLE_INC
 

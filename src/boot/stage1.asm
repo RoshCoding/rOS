@@ -34,7 +34,7 @@ main:
     call print_str
 
     mov dl, [boot_drive]
-    jmp 0x7E00
+    jmp 0x0000:0x7E00
 
 .failure:
     mov si, msg_failure

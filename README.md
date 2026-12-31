@@ -1,9 +1,16 @@
 # rOS
-An x86 operating system written from scratch: custom BIOS bootloader, 32-bit protected-mode kernel, NASM and C.
-
+An x86 operating system (in progress) written from scratch: custom BIOS bootloader, 32-bit protected-mode kernel, with NASM and C.
 
 ## Project Overview:
 **Status**: Milestone 2 of N - bootloader reaches protected mode, not a working OS yet.
+
+## Build Instructions:
+### Dependencies:
+- Make
+- NASM
+- QEMU
+
+Install all necessary dependencies. Download and unzip source code. Run `make` in the main folder location (outside of src, where the README is located).
 
 ### Bootloader:
 A functioning 2 stage custom bootloader that loads the kernel. The bootloader is written entirely in assembly and contains the following parts:

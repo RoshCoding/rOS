@@ -1,3 +1,5 @@
+; bits 16
+
 %ifndef PRINT_STR_INC
 %define PRINT_STR_INC
 

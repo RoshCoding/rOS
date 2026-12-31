@@ -1,3 +1,5 @@
+; bits 16
+
 %ifndef DUMP_BYTES_INC
 %define DUMP_BYTES_INC
 

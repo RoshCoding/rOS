@@ -1,3 +1,5 @@
+; bits 16
+
 %ifndef CHECK_A20_INC
 %define CHECK_A20_INC
 
