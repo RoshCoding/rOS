@@ -13,6 +13,7 @@ ASMFLAGS := -f bin -w+all -w+error -w-reloc-abs
 .PHONY: all bootloader stage2 stage1 run debug clean
 
 all:
+	mkdir -p $(BUILD)
 	$(ASM) $(ASMFLAGS) -l build/stage2.lst $(BOOT_PATH)/stage2.asm -o $(BUILD)/stage2.bin
 	$(ASM) $(ASMFLAGS) -l build/stage1.lst $(BOOT_PATH)/stage1.asm -o $(BUILD)/stage1.bin
 	cat $(BUILD)/stage1.bin $(BUILD)/stage2.bin > $(OS_IMG)
@@ -25,10 +26,14 @@ bootloader:
 	$(QEMU) $(QEMUFLAGS)$(OS_IMG)
 
 run:
-	$(QEMU) $(QEMUFLAGS)/main.bin
+	$(QEMU) $(QEMUFLAGS)$(OS_IMG)
 
 debug:
-	$(QEMU) $(QEMUFLAGS)/main.bin -s -S -no-shutdown -d int,cpu_reset -D build/qemu.log
+	mkdir -p $(BUILD)
+	$(ASM) $(ASMFLAGS) -l build/stage2.lst $(BOOT_PATH)/stage2.asm -o $(BUILD)/stage2.bin
+	$(ASM) $(ASMFLAGS) -l build/stage1.lst $(BOOT_PATH)/stage1.asm -o $(BUILD)/stage1.bin
+	cat $(BUILD)/stage1.bin $(BUILD)/stage2.bin > $(OS_IMG)
+	$(QEMU) $(QEMUFLAGS)$(OS_IMG) -s -S -no-shutdown -d int,cpu_reset -D build/qemu.log
 
 clean:
 	rm -rf $(BUILD)/*

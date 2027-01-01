@@ -29,6 +29,23 @@ main:
     mov cx, e820_header_size
     call dump_bytes
     pop eax
+    
+    mov ax, 0x0003
+    ; int 0x10 			;<-- Clears the screen
+
+    cli
+    push ax
+    mov ax, 0
+    mov ds, ax
+    pop ax
+    lgdt [gdt_descriptor]
+    
+    mov eax, cr0
+    or eax, 1
+    mov cr0, eax
+    
+    jmp CODE_SEG:pm_entry
+
     jmp halt
 
 .error:
@@ -36,6 +53,8 @@ main:
    mov si, general_error_message
    call print_str
    popa
+
+   jmp halt
 
 ;.halt:
 ;    jmp .halt
@@ -135,7 +154,7 @@ E820_setup:
 
     cmp cl, 20
     jbe .E820_accept
-    
+
     test byte [es:di + 20], 1
     jz .E820_next
 
@@ -265,12 +284,21 @@ e820_success:		db "E820 memory mapping successful", 0x0D, 0x0A, 0
 e820_count_print:	db "Section Count: ", 0
 e820_fullcount:		dw 0
 
+gdt_msg_built:		db "GDT built", 0x0D, 0x0A, 0
+
+
+%include "src/boot/gdt.asm"
+
+
 ; ========================= 32 bit code from here =============================
 
 ; Includes for 32 bit helpers
 
 ; We change to 32 bit here
 bits 32
+
+pm_entry:
+    jmp $
 
 ; We still want to end on a multiple of 512
 times (512*STAGE2_SECTORS)-($-$$) db 0
