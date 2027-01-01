@@ -46,7 +46,7 @@ main:
     
     jmp CODE_SEG:pm_entry
 
-    jmp halt
+    jmp halt_16
 
 .error:
    pusha
@@ -54,7 +54,7 @@ main:
    call print_str
    popa
 
-   jmp halt
+   jmp halt_16
 
 ;.halt:
 ;    jmp .halt
@@ -95,7 +95,7 @@ A20_setup:
 .a20_failure_done:
     mov si, a20_fail_done
     call print_str
-    jmp halt
+    jmp halt_16
 
 .a20_success:
     mov si, a20_yes
@@ -256,7 +256,7 @@ E820_dump:
     .done:
 	ret
 
-halt:
+halt_16:
     cli
     
     .loop:
@@ -307,7 +307,17 @@ pm_entry:
 
     mov esp, PM_STACK_TOP
 
-    jmp $
+    mov byte [0xB8000], "P"
+    mov byte [0xB8001], 0x0F
+
+    jmp halt_32
+
+halt_32:
+    cli
+
+    .loop:
+	hlt
+	jmp .loop
 
 ; We still want to end on a multiple of 512
 times (512*STAGE2_SECTORS)-($-$$) db 0
