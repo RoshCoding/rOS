@@ -16,4 +16,6 @@ struc e820_header
     .flags		resd 1		; Offset = +12
 endstruc
 
+PM_STACK_TOP			EQU 0X90000
+
 %endif

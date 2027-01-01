@@ -32,6 +32,6 @@ gdt_descriptor:
     dd gdt_start
 
 CODE_SEG equ gdt_code - gdt_start
-DATA_SET equ gdt_data - gdt_start
+DATA_SEG equ gdt_data - gdt_start
 
 %endif

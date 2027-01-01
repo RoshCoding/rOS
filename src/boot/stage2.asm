@@ -298,6 +298,15 @@ gdt_msg_built:		db "GDT built", 0x0D, 0x0A, 0
 bits 32
 
 pm_entry:
+    mov ax, DATA_SEG
+    mov ds, ax
+    mov es, ax
+    mov fs, ax
+    mov gs, ax
+    mov ss, ax
+
+    mov esp, PM_STACK_TOP
+
     jmp $
 
 ; We still want to end on a multiple of 512
