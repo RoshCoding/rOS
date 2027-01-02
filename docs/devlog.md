@@ -8,3 +8,8 @@ I'm starting this devlog as I continue my development process. At the time of st
 - Finally completed the GDT implementation
 - Made the switch to protected mode
 Next step: 32-bit printing
+
+1/1/2026 - Happy New Years!
+- Completed 32 bit printing
+- Added boot info confirmation
+Next step: building testing and working on documentation

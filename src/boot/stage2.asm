@@ -15,6 +15,8 @@ main:
     mov es, ax
     mov ds, ax
     pop ax
+    
+    mov [boot_drive], dl
 
     mov si, init_message
     call print_str		; Output to verify a successful load
@@ -30,8 +32,9 @@ main:
     call dump_bytes
     pop eax
     
-    mov ax, 0x0003
+    ; mov ax, 0x0003
     ; int 0x10 			;<-- Clears the screen
+
 
     cli
     push ax
@@ -272,6 +275,7 @@ halt_16:
 init_message: 		db "Stage 2 loaded", 0x0D, 0x0A, 0
 general_error_message:  db "Error has occured, halting", 0x0D, 0x0A, 0
 new_line:		db "", 0x0D, 0x0A, 0
+boot_drive:		db 0
 
 a20_fail_1:		db "A20 Disabled, Attempt 1", 0x0D, 0x0A, 0
 a20_fail_2:		db "A20 Disabled, Attempt 2", 0x0D, 0x0A, 0
@@ -310,7 +314,57 @@ pm_entry:
     mov byte [0xB8000], "P"
     mov byte [0xB8001], 0x0F
 
+    call vga_clear 
+    
+    pushad
+    mov esi, protected_init_msg
+    mov edi, VGA_BASE
+    mov ah, 0x0F
+    call vga_puts
+    popad
+    
+    pushad
+    mov eax, [print_hex32_test_msg]
+    mov edi, VGA_BASE
+    call print_hex32
+    mov esi, newline_32
+    call vga_puts
+    mov esi, newline_32
+    call vga_puts
+    popad
+
+    cmp dword [E820_HEADER_ADDR + e820_header.magic], E820_MAGIC
+    jne .magic_error
+
+    pushad
+    
+
+    mov esi, magic_pass
+    mov edi, VGA_BASE
+    mov ah, 0x0F
+    call vga_puts
+
+    mov esi, newline_32
+    call vga_puts
+    
+    mov esi, printing_e820_count
+    call vga_puts
+    mov eax, [E820_HEADER_ADDR + e820_header.count]
+    call print_hex32
+
+    popad
+
     jmp halt_32
+
+.magic_error:
+   pushad
+   mov esi, magic_error
+   mov edi, VGA_BASE
+   mov ah, 0x0F
+   call vga_puts
+   popad
+
+   jmp halt_32
 
 halt_32:
     cli
@@ -318,6 +372,18 @@ halt_32:
     .loop:
 	hlt
 	jmp .loop
+
+%include "src/boot/vga.asm"
+
+newline_32: 		db 0x0A, 0
+
+protected_init_msg:	db "Welcome to protected mode!", 0x0A, 0
+print_hex32_test_msg:	dq 0xFFFFFFFF, 0
+
+magic_pass:		db "E820 Header Magic matches", 0
+magic_error:		db "E820 Header Magic does not match", 0
+
+printing_e820_count:	db "E820 entries: ", 0
 
 ; We still want to end on a multiple of 512
 times (512*STAGE2_SECTORS)-($-$$) db 0
